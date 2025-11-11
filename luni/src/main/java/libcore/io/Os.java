@@ -326,6 +326,11 @@ public interface Os {
     /**
      * @hide
      */
+    public int is_in_esm_wait(int tid) throws ErrnoException;
+
+    /**
+     * @hide
+     */
     public int getuid();
 
     /**

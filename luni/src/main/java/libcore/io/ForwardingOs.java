@@ -387,6 +387,11 @@ public class ForwardingOs implements Os {
     /**
      * @hide
      */
+    public int is_in_esm_wait(int tid) throws ErrnoException { return os.is_in_esm_wait(tid); }
+
+    /**
+     * @hide
+     */
     public int getuid() { return os.getuid(); }
 
     /**

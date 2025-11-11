@@ -364,6 +364,18 @@ public final class Os {
     public static int gettid() { return Libcore.os.gettid(); }
 
     /**
+     * Check if a thread is currently blocked in esm_wait().
+     * Used by watchdog to distinguish ESM wait from deadlocks.
+     *
+     * @param tid Thread ID to check
+     * @return 1 if thread is in TASK_EV_WAIT state, 0 otherwise
+     * @hide
+     */
+    @SystemApi(client = MODULE_LIBRARIES)
+    @libcore.api.CorePlatformApi(status = libcore.api.CorePlatformApi.Status.STABLE)
+    public static int is_in_esm_wait(int tid) throws ErrnoException { return Libcore.os.is_in_esm_wait(tid); }
+
+    /**
      * See <a href="http://man7.org/linux/man-pages/man2/getuid.2.html">getuid(2)</a>.
      */
     public static int getuid() { return Libcore.os.getuid(); }

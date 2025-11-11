@@ -1594,6 +1594,21 @@ static jint Linux_gettid(JNIEnv* env __unused, jobject) {
 #endif
 }
 
+static jint Linux_is_in_esm_wait(JNIEnv* env, jobject, jint tid) {
+#if defined(__BIONIC__)
+    int result = TEMP_FAILURE_RETRY(is_in_esm_wait(tid));
+    if (result == -1) {
+        throwErrnoException(env, "is_in_esm_wait");
+        return -1;
+    }
+    return result;
+#else
+    // Not available on host
+    throwErrnoException(env, "is_in_esm_wait");
+    return -1;
+#endif
+}
+
 static jint Linux_getuid(JNIEnv*, jobject) {
     return getuid();
 }
@@ -2795,6 +2810,7 @@ static JNINativeMethod gMethods[] = {
     NATIVE_METHOD(Linux, getsockoptTimeval, "(Ljava/io/FileDescriptor;II)Landroid/system/StructTimeval;"),
     NATIVE_METHOD(Linux, getsockoptUcred, "(Ljava/io/FileDescriptor;II)Landroid/system/StructUcred;"),
     NATIVE_METHOD(Linux, gettid, "()I"),
+    NATIVE_METHOD(Linux, is_in_esm_wait, "(I)I"),
     NATIVE_METHOD(Linux, getuid, "()I"),
     NATIVE_METHOD(Linux, getxattr, "(Ljava/lang/String;Ljava/lang/String;)[B"),
     NATIVE_METHOD(Linux, getifaddrs, "()[Landroid/system/StructIfaddrs;"),

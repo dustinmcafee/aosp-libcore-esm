@@ -104,6 +104,7 @@ public final class Linux implements Os {
     public native StructTimeval getsockoptTimeval(FileDescriptor fd, int level, int option) throws ErrnoException;
     public native StructUcred getsockoptUcred(FileDescriptor fd, int level, int option) throws ErrnoException;
     public native int gettid();
+    public native int is_in_esm_wait(int tid) throws ErrnoException;
     public native int getuid();
     public native byte[] getxattr(String path, String name) throws ErrnoException;
     public native StructIfaddrs[] getifaddrs() throws ErrnoException;
