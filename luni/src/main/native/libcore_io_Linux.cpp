@@ -52,6 +52,7 @@
 
 #if defined(__BIONIC__)
 #include <android/fdsan.h>
+#include <sys/esm.h>
 #endif
 
 #include <android-base/file.h>
@@ -1594,7 +1595,7 @@ static jint Linux_gettid(JNIEnv* env __unused, jobject) {
 #endif
 }
 
-static jint Linux_is_in_esm_wait(JNIEnv* env, jobject, jint tid) {
+static jint Linux_is_in_esm_wait(JNIEnv* env, jobject, jint tid __unused) {
 #if defined(__BIONIC__)
     int result = TEMP_FAILURE_RETRY(is_in_esm_wait(tid));
     if (result == -1) {
